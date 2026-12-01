@@ -1,0 +1,14 @@
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
+const root=fileURLToPath(new URL('..',import.meta.url));
+const read=f=>readFile(resolve(root,'src',f),'utf8');
+const [template,css,model,app,svg]=await Promise.all(['index.template.html','styles.css','model.mjs','app.mjs','journey.svg'].map(read));
+const embeddedSvg=svg.replace(/\r?\n/g,'').replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+const script='(()=>{\n'+model.replace(/^export /gm,'')+'\nconst esc=escapeHTML;\n'+app.replace(/^import .*;\n/,'').replace('__JOURNEY_SVG__',embeddedSvg)+'\n})();';
+new Function(script);
+const html=template.replace('__STYLES__',()=>css).replace('__SCRIPT__',()=>script.replace(/<\/script/gi,'<\\/script'));
+await mkdir(resolve(root,'dist'),{recursive:true});
+await writeFile(resolve(root,'dist/index.html'),html);
+await writeFile(resolve(root,'index.html'),html);
+console.log(`Built standalone HTML: ${Buffer.byteLength(html)} bytes. No external runtime dependencies.`);

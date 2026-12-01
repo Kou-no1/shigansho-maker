@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#236348">
+  <meta name="description" content="質問に答えながら、自分の言葉で四ツ葉学園の志願理由を組み立てる6ステップ。メモ・下書きの保存、質問シートの印刷、清書前の見直しができます。">
+  <meta name="referrer" content="no-referrer">
+  <title>四ツ葉へのみちしるべ｜自分の言葉でつくる志願理由ノート</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23236348'/%3E%3Cpath d='M32 32C8 35 7 15 20 13c7-1 11 5 12 12 1-7 5-13 12-12 13 2 12 22-12 19Zm0 0C8 29 7 49 20 51c7 1 11-5 12-12 1 7 5 13 12 12 13-2 12-22-12-19Z' fill='%23fff'/%3E%3C/svg%3E">
+  <style>:root {
+  color-scheme: light;
+  --ink: #203a30;
+  --ink-soft: #51645b;
+  --green: #236348;
+  --green-deep: #194d38;
+  --mint: #e8f3ec;
+  --mint-soft: #f2f8f4;
+  --peach: #fff0e4;
+  --orange: #b95e28;
+  --line: #dce7df;
+  --paper: #ffffff;
+  --canvas: #f5f8f6;
+  --shadow: 0 6px 26px rgba(31, 70, 46, .035);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic", Meiryo, sans-serif;
+  font-synthesis: none;
+  line-height: 1.8;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--canvas);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 106px; }
+body { margin: 0; min-width: 320px; font-size: 1rem; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button, a, input, textarea, select, summary { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .48; }
+button, a, textarea, input, select { transition: border-color .18s ease, background .18s ease, box-shadow .18s ease; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 3px solid #d9985d;
+  outline-offset: 4px;
+}
+a { color: var(--green); text-underline-offset: .22em; }
+a:hover { color: var(--green-deep); }
+svg { vertical-align: middle; flex-shrink: 0; }
+p { margin: 0 0 .85rem; }
+h1, h2, h3, h4 { line-height: 1.55; margin: 0; font-weight: 700; letter-spacing: .015em; }
+h1 { font-size: clamp(1.75rem, 2.5vw, 2.375rem); letter-spacing: .025em; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.0625rem; }
+small { font-size: .875rem; }
+ul, ol { padding-left: 1.5rem; }
+[hidden] { display: none !important; }
+::selection { background: #cfe8d6; color: var(--green-deep); }
+.app-header {
+  min-height: 86px;
+  padding: 16px clamp(20px, 3vw, 48px);
+  background: rgba(255, 255, 255, .96);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.brand { display: flex; align-items: center; gap: 13px; color: var(--ink); text-decoration: none; flex-shrink: 0; }
+.brand-mark { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 15px; background: var(--green); color: white; }
+.brand-mark svg { width: 29px; height: 29px; }
+.brand-text { display: block; font-size: 1.125rem; font-weight: 700; line-height: 1.6; letter-spacing: .045em; }
+.brand-subtitle { display: block; font-size: .75rem; font-weight: 400; color: #63766b; letter-spacing: .08em; }
+.header-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+.save-state { display: inline-flex; align-items: center; gap: 7px; color: #5a7163; font-size: .8125rem; white-space: nowrap; }
+.save-state svg { width: 16px; height: 16px; }
+.save-state.is-error { color: #a54b36; }
+.shell { max-width: 1570px; margin: 0 auto; padding: 34px clamp(20px, 3vw, 48px) 56px; display: grid; grid-template-columns: 226px minmax(0, 1fr); gap: 38px; align-items: start; }
+.sidebar { position: sticky; top: 28px; padding: 5px 0; }
+.sidebar-label { display: block; margin: 0 0 13px 12px; font-size: .8125rem; color: #67796e; font-weight: 700; letter-spacing: .09em; }
+.progress-track { background: #e0e9e2; height: 5px; border-radius: 10px; overflow: hidden; margin: 0 12px; }
+.progress-bar { background: var(--green); height: 100%; border-radius: inherit; transition: width .3s ease; min-width: 0; }
+.progress-copy { display: flex; justify-content: space-between; margin: 8px 12px 25px; font-size: .8125rem; color: #637569; }
+.roadmap { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.roadmap li { position: relative; }
+.step-link {
+  display: flex;
+  position: relative;
+  width: 100%;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  padding: 14px 11px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: #64776b;
+  text-decoration: none;
+  line-height: 1.5;
+}
+.step-link:hover { background: #edf3ee; color: var(--green-deep); }
+.step-link.is-active, .step-link[aria-current="step"] { background: #e6f0e8; border-color: #d1e3d7; color: var(--green-deep); }
+.step-index { height: 31px; width: 31px; min-width: 31px; display: grid; place-items: center; border: 1px solid #cfdcd2; border-radius: 50%; font-size: .8125rem; font-weight: 700; background: var(--canvas); color: #78897e; font-variant-numeric: tabular-nums; }
+.is-active .step-index, [aria-current="step"] .step-index { background: var(--green); color: white; border-color: var(--green); box-shadow: 0 0 0 4px rgba(35, 99, 72, .06); }
+.is-complete .step-index { background: #e1eddf; border-color: #c7dbc5; color: var(--green); }
+.is-complete.is-active .step-index { background: var(--green); color: white; }
+.step-copy { flex: 1; min-width: 0; display: block; }
+.step-title { display: block; font-size: .9375rem; font-weight: 700; }
+.step-subtitle { display: block; margin-top: 4px; font-size: .75rem; font-weight: 400; color: #718275; }
+.step-state { color: var(--green); font-size: .75rem; font-weight: 700; margin-left: auto; }
+.sidebar-foot { margin: 29px 12px 0; padding-top: 22px; border-top: 1px solid var(--line); font-size: .8125rem; line-height: 1.9; color: #64776b; }
+.sidebar-foot p:last-child { margin-bottom: 0; }
+.workspace { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) 258px; gap: 28px; align-items: start; }
+.main-column { min-width: 0; }
+.page-heading { position: relative; padding: 1px 0 27px; }
+.page-heading:has(.hero-art) { padding-right: 205px; min-height: 185px; }
+.eyebrow { display: flex; gap: 10px; align-items: center; margin-bottom: 11px; font-size: .8125rem; font-weight: 700; color: var(--green); letter-spacing: .08em; }
+.lead { font-size: .9375rem; line-height: 1.95; color: var(--ink-soft); margin: 12px 0 0; }
+.hero-art { position: absolute; width: 218px; height: auto; right: -15px; top: 0; pointer-events: none; }
+.hero-art img, .hero-art svg { width: 100%; height: auto; }
+.step-intro { color: var(--ink-soft); margin: 0 0 22px; font-size: .9375rem; line-height: 1.95; }
+.time-chip, .badge { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 4px 10px; border-radius: 7px; background: var(--mint); color: var(--green); font-size: .75rem; font-weight: 600; line-height: 1.7; letter-spacing: .02em; }
+.time-chip { background: white; border: 1px solid var(--line); color: #66796d; font-weight: 400; }
+.question-card { padding: 27px 28px 24px; background: white; border: 1px solid var(--line); border-radius: 18px; margin-bottom: 18px; box-shadow: var(--shadow); }
+.question-head { display: flex; gap: 11px; align-items: flex-start; margin-bottom: 9px; }
+.question-number { display: grid; place-items: center; width: 26px; height: 26px; min-width: 26px; margin-top: 1px; border-radius: 8px; background: #edf4ee; color: var(--green); font-size: .8125rem; font-weight: 700; }
+.question-label { display: block; font-size: 1.0625rem; font-weight: 700; line-height: 1.7; }
+.question-help { margin: 8px 0 15px; color: #657469; font-size: .875rem; line-height: 1.9; }
+.optional-label { display: inline-flex; padding: 1px 7px; border: 1px solid #dfe6e0; border-radius: 5px; font-size: .75rem; font-weight: 400; color: #728176; vertical-align: middle; margin-left: 8px; white-space: nowrap; }
+.textarea-wrap { position: relative; }
+.field-input, .draft-editor {
+  display: block;
+  width: 100%;
+  min-height: 112px;
+  padding: 15px 17px;
+  background: #fcfdfb;
+  border: 1px solid #d5dfd7;
+  border-radius: 10px;
+  resize: vertical;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: #283b30;
+  overflow-wrap: anywhere;
+}
+.field-input::placeholder, .draft-editor::placeholder { color: #8b988e; opacity: 1; font-size: .9375rem; }
+.field-input:focus, .draft-editor:focus { border-color: #81a58c; background: white; box-shadow: 0 0 0 3px rgba(72, 132, 91, .07); }
+input.field-input { min-height: 46px; padding: 8px 12px; }
+.field-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 7px; min-height: 24px; }
+.char-count { color: #839084; font-size: .75rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hint-details { margin-top: 15px; border-top: 1px solid #edf1ec; padding-top: 12px; font-size: .875rem; color: #617667; }
+.hint-details summary { cursor: pointer; width: fit-content; font-weight: 500; color: var(--green); padding: 2px 0; }
+.hint-details[open] summary { margin-bottom: 10px; }
+.hint-details p, .hint-details ul { margin-bottom: 8px; }
+.hint-details > :last-child { margin-bottom: 0; }
+.stem-button { display: inline-flex; align-items: center; border: 0; background: transparent; color: var(--green); padding: 3px 0; text-align: left; font-size: .8125rem; text-decoration: underline; text-decoration-color: #c2d6c6; text-underline-offset: 4px; }
+.stem-button:hover { color: var(--green-deep); text-decoration-color: var(--green); }
+.question-tip { padding: 13px 16px; margin-top: 13px; background: var(--mint-soft); border-radius: 8px; color: #557060; font-size: .875rem; }
+.question-tip p:last-child { margin-bottom: 0; }
+.insight-panel { min-width: 0; padding-top: 10px; display: flex; flex-direction: column; gap: 17px; }
+.insight-card { padding: 22px 20px; border: 1px solid var(--line); border-radius: 16px; background: white; font-size: .875rem; color: #627267; line-height: 1.95; }
+.insight-card:first-child { background: #eaf3eb; border-color: #dae9dc; }
+.insight-card p:last-child { margin-bottom: 0; }
+.insight-title { display: flex; gap: 8px; align-items: center; margin-bottom: 11px; font-size: .9375rem; font-weight: 700; color: #365f46; }
+.insight-title svg { width: 19px; height: 19px; }
+.quote-tip { color: #3b5b46; font-size: 1rem; font-weight: 600; line-height: 1.85; margin: 6px 0 13px; }
+.seed-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 13px 0 0; }
+.seed-tag { display: inline-flex; border: 1px solid #d7e3d9; border-radius: 6px; background: white; padding: 4px 9px; color: #59715e; font-size: .8125rem; line-height: 1.6; }
+.seed-tag[aria-pressed="true"], .seed-tag.is-selected { border-color: var(--green); background: var(--green); color: white; }
+.school-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 19px 0; }
+.school-card { padding: 18px; border: 1px solid #d8e5da; border-radius: 12px; background: #f9fcf8; text-align: left; line-height: 1.8; min-width: 0; }
+.school-card h3 { color: #365e43; margin-bottom: 6px; font-size: .9375rem; }
+.school-card p { font-size: .875rem; color: #627465; }
+.school-card p:last-child { margin-bottom: 0; }
+button.school-card:hover { border-color: #80a38b; background: #eff7ef; }
+.school-card.is-selected, .school-card[aria-pressed="true"] { border-color: #629374; background: #e9f3e8; box-shadow: inset 0 0 0 1px #629374; }
+.source-link { font-size: .8125rem; color: #657f6d; text-underline-offset: .2em; }
+.choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.toggle-row { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fbfdfb; font-size: .9375rem; cursor: pointer; }
+.toggle-row input, .check-item input { margin: 5px 0 0; width: 18px; height: 18px; accent-color: var(--green); flex-shrink: 0; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 9px 16px; border: 1px solid transparent; border-radius: 9px; background: white; color: var(--green); text-decoration: none; font-size: .875rem; font-weight: 600; line-height: 1.5; white-space: normal; text-align: center; }
+.button svg { width: 17px; height: 17px; }
+.button-primary { background: var(--green); border-color: var(--green); color: white; box-shadow: 0 3px 7px rgba(31, 82, 57, .08); }
+.button-primary:hover { background: var(--green-deep); border-color: var(--green-deep); color: white; }
+.button-secondary { background: white; border-color: #cbdccf; color: #3c654b; }
+.button-secondary:hover { background: #eff6f0; border-color: #96b39e; }
+.button-quiet { background: transparent; color: #607466; padding-inline: 12px; }
+.button-quiet:hover { background: #eaf0e9; color: var(--green); }
+.button-danger { color: #a84c38; border-color: #e5cdc4; background: white; }
+.button-danger:hover { background: #fff0eb; border-color: #d8ac9c; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 15px 0; }
+.bottom-nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 25px 0 0; padding: 18px 0 4px; border-top: 1px solid var(--line); }
+.bottom-nav .button-primary { min-width: 155px; min-height: 47px; }
+.nav-caption { font-size: .8125rem; color: #798779; text-align: center; }
+.mini-note { font-size: .8125rem; color: #728071; line-height: 1.9; }
+.mini-note strong { color: #506755; font-weight: 600; }
+.banner { padding: 16px 18px; margin-bottom: 20px; border: 1px solid #eadac4; border-radius: 11px; background: #fff6ec; color: #865b36; font-size: .875rem; line-height: 1.85; }
+.banner p:last-child { margin-bottom: 0; }
+.banner.is-success { border-color: #d2e5d4; background: #edf7ec; color: #3a6c43; }
+.banner.is-error { border-color: #ebc5ba; background: #fff1ec; color: #963f2c; }
+.checklist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.check-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px 15px; border: 1px solid var(--line); border-radius: 10px; background: white; font-size: .9375rem; line-height: 1.8; cursor: pointer; }
+.check-item:has(input:checked) { background: #f0f7ee; border-color: #d5e5d1; }
+.check-item strong { font-weight: 600; }
+.check-item small { display: block; color: #71806e; margin-top: 3px; font-size: .8125rem; }
+.draft-editor { min-height: 360px; font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; background: white; line-height: 2.1; padding: 20px; }
+.draft-stats { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 0; margin-bottom: 3px; font-size: .875rem; color: #657564; }
+.draft-stats strong { font-size: 1.25rem; font-variant-numeric: tabular-nums; color: var(--green); font-weight: 700; }
+.paper-preview { background: white; padding: 26px; margin: 18px 0; border: 1px solid #dedfd4; border-radius: 2px; box-shadow: 0 5px 16px rgba(47, 57, 37, .04); }
+.preview-lines { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1rem; line-height: 2.25; background-image: linear-gradient(transparent calc(2.25em - 1px), #e8e8df 1px); background-size: 100% 2.25em; min-height: 140px; }
+.form-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 13px 0; font-size: .875rem; }
+.form-row label { font-weight: 600; }
+.form-row input[type="number"] { width: 82px; min-height: 40px; padding: 7px 10px; background: white; border: 1px solid #cfdccf; border-radius: 7px; }
+.form-row select { appearance: none; background-color: white; border: 1px solid #cfdccf; border-radius: 7px; padding: 9px 36px 9px 12px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' viewBox='0 0 12 8'%3E%3Cpath d='m2 2 4 4 4-4' stroke='%23536f5c' stroke-width='1.5'/%3E%3C/svg%3E"); background-position: right 13px center; background-repeat: no-repeat; }
+.source-list { list-style: none; padding: 0; margin: 12px 0 0; }
+.source-list li + li { margin-top: 9px; }
+.source-list a { font-size: .8125rem; line-height: 1.8; }
+.source-list small { display: block; color: #819080; font-size: .75rem; }
+.print-options, .data-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.print-options { margin: 18px 0 13px; }
+.mobile-progress { display: none; }
+.section-heading { margin: 25px 0 14px; display: flex; align-items: center; gap: 9px; font-size: 1.125rem; }
+.text-muted { color: #738272; }
+.empty-state { padding: 30px 20px; border: 1px dashed #cbdacb; border-radius: 12px; background: #f9fcf7; color: #6a7d66; text-align: center; font-size: .9375rem; }
+.toast { position: fixed; z-index: 100; bottom: 28px; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 13px 23px; border-radius: 11px; background: #244d35; box-shadow: 0 9px 30px rgba(21, 60, 35, .16); color: white; font-size: .875rem; line-height: 1.75; pointer-events: none; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(28, 48, 35, .36); backdrop-filter: blur(3px); padding: 28px; display: grid; place-items: center; overflow-y: auto; }
+.modal { width: min(660px, 100%); max-height: calc(100dvh - 56px); overflow-y: auto; padding: 30px; border: 1px solid #e0e9df; border-radius: 19px; background: white; box-shadow: 0 30px 100px rgba(21, 50, 31, .18); }
+.modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 19px; }
+.modal-head h2 { font-size: 1.25rem; }
+.modal-head .button { min-width: 38px; min-height: 38px; padding: 6px; }
+.modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.modal p { font-size: .9375rem; color: #5c6e5e; }
+.modal ul { color: #5c6e5e; font-size: .9375rem; }
+.saved-draft { margin: 12px 0; padding: 16px; background: #f8fbf6; border: 1px solid var(--line); border-radius: 10px; font-size: .875rem; }
+.saved-draft time { font-size: .8125rem; color: #7b8775; }
+.memory-block { padding: 14px 15px; border-radius: 10px; background: #f3f7ef; margin-top: 12px; }
+.memory-label { display: block; font-size: .75rem; font-weight: 600; color: #708368; margin-bottom: 4px; }
+.memory-text { margin: 0; font-size: .875rem; white-space: pre-wrap; overflow-wrap: anywhere; color: #4f6847; }
+.assembly-card { padding: 22px 24px; margin-bottom: 16px; background: white; border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); }
+.assembly-card h3 { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.assembly-card textarea { min-height: 130px; }
+.assembly-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.paragraph-role { display: inline-flex; align-items: center; padding: 3px 8px; background: var(--mint); border-radius: 5px; color: var(--green); font-size: .75rem; font-weight: 600; }
+.final-celebration { padding: 26px; margin: 20px 0; border: 1px solid #cbdcc4; border-radius: 16px; background: #eaf5e6; text-align: center; }
+.final-celebration h2 { color: var(--green); }
+.final-celebration p { color: #57734e; margin: 10px 0 0; font-size: .9375rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+#print-root { display: none; }
+.skip-link { position: absolute; left: 16px; top: -70px; z-index: 120; background: white; padding: 8px 14px; border: 2px solid var(--green); border-radius: 8px; }
+.skip-link:focus { top: 8px; }
+.print-preview-pane { background: #f2f4f2; padding: 16px; max-height: 60vh; overflow: auto; }
+.print-preview-pane .print-sheet { background: white; padding: 24px; margin-bottom: 18px; border: 1px solid #dce7df; color: #26372d; }
+.print-preview-pane .print-heading { border-bottom: 1px solid #dce7df; padding-bottom: 14px; margin-bottom: 16px; }
+.print-preview-pane .print-heading h1 { font-size: 1.3rem; }
+.print-preview-pane .print-heading span { font-size: .875rem; }
+.print-preview-pane .print-question { margin-bottom: 20px; }
+.print-preview-pane .print-question h2 { font-size: 1rem; }
+.print-preview-pane .print-answer { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 64px; border: 1px solid #bacabe; padding: 12px; }
+.print-preview-pane .print-draft { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 2; }
+.print-preview-pane .print-footer { font-size: .875rem; color: #617165; border-top: 1px solid #dce7df; margin-top: 20px; padding-top: 12px; }
+.print-preview-pane .print-checks { margin-top: 24px; }
+.print-preview-pane .print-checks h2 { font-size: 1rem; }
+.print-preview-pane .practice-paper { border: 1px solid #88968c; }
+.print-preview-pane .practice-line { height: 30px; border-bottom: 1px dashed #c4cec6; }
+.print-preview-pane .practice-line:last-child { border: 0; }
+@media (max-width: 760px) {
+ .bottom-nav .nav-caption { display: none; }
+ .bottom-nav .button { flex: 1; white-space: nowrap; }
+ .print-preview-pane { padding: 8px; }
+ .print-preview-pane .print-sheet { padding: 14px; }
+}
+
+/* Match the notebook's live question, review, and data-management views. */
+.icon { flex-shrink: 0; }
+.save-error { color: #9e4d35; }
+.sidebar-label span { display: block; margin-top: 5px; font-size: .875rem; font-weight: 400; letter-spacing: 0; color: #718172; }
+.progress-copy { display: block; margin: 0 12px 9px; font-size: .875rem; }
+.progress-copy strong { color: var(--green); font-size: 1.375rem; font-weight: 700; }
+.progress-track { margin-bottom: 22px; }
+.step-link { flex-shrink: 0; scroll-snap-align: center; }
+.step-state { display: flex; align-items: center; }
+.step-state .icon { width: 16px; height: 16px; }
+.sidebar-note-icon { display: block; margin-bottom: 10px; color: #6b946e; }
+.sidebar-note-icon .icon { width: 25px; height: 25px; }
+.sidebar-foot > strong { display: block; font-size: .9375rem; line-height: 1.9; color: #45684b; margin-bottom: 10px; }
+.sidebar-foot > p { font-size: .875rem; }
+.time-chip { margin-top: 14px; }
+.time-chip .icon { width: 13px; height: 13px; }
+.step-intro { display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px; background: #eaf3ea; border: 1px solid #dce8d9; border-radius: 12px; font-size: 1rem; }
+.step-intro > .icon { width: 21px; height: 21px; margin-top: 4px; color: #668b67; }
+.step-intro strong { color: #3f6448; font-size: .9375rem; }
+.step-intro p { margin: 4px 0 0; color: #627862; font-size: .875rem; }
+.question-help { font-size: 1rem; }
+.question-head > div { min-width: 0; }
+.question-head > .badge { margin-left: auto; white-space: nowrap; }
+.hint-details p:not(.mini-note) { font-size: 1rem; }
+.stem-button { gap: 6px; font-size: .875rem; }
+.stem-button .icon { width: 14px; height: 14px; }
+.source-link { font-size: .875rem; }
+button.source-link { border: 0; border-radius: 3px; background: transparent; padding: 2px 0; text-align: left; text-decoration: underline; text-underline-offset: 4px; color: #5a7760; cursor: pointer; line-height: 1.9; }
+button.source-link:hover { color: var(--green-deep); background: transparent; }
+.mini-note { font-size: .875rem; }
+.school-section { margin-bottom: 23px; }
+.school-section > .section-heading { margin-top: 0; flex-wrap: wrap; align-items: baseline; }
+.school-section > .section-heading h2 { font-size: 1.125rem; }
+.school-card { display: block; }
+.school-card-icon { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: #e7f0e1; color: #587c54; }
+.school-card-icon .icon { width: 19px; height: 19px; }
+.school-card-tag { display: inline-block; margin-left: 8px; color: #6e8265; font-size: .875rem; font-weight: 500; vertical-align: middle; }
+.school-card > strong { display: block; font-size: 1rem; margin: 12px 0 7px; color: #345c3f; }
+.school-card > span:not(.school-card-icon):not(.school-card-tag):not(.school-card-choice) { display: block; font-size: 1rem; color: #64765d; line-height: 1.9; font-weight: 400; }
+.school-card-choice { display: block; margin-top: 14px; padding-top: 9px; border-top: 1px solid #e0e9d9; font-size: .875rem; color: #587d4e; font-weight: 600; }
+.school-card.is-selected .school-card-icon { background: #d5e6cc; color: #3e6e39; }
+.memory-block > summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: .9375rem; color: #57734e; font-weight: 600; }
+.memory-block > summary span { margin-left: auto; font-size: .75rem; font-weight: 400; color: #819075; white-space: nowrap; }
+.memory-block > summary .icon { width: 17px; height: 17px; }
+.memory-block > div { padding: 13px 0 0; margin-top: 11px; border-top: 1px solid #dfe8d7; }
+.memory-label { font-size: .875rem; }
+.memory-text { font-size: 1rem; }
+.assembly-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 15px; }
+.assembly-grid .assembly-card { margin: 0; padding: 18px 19px; }
+.assembly-card > strong { display: block; margin-top: 9px; font-size: .9375rem; line-height: 1.8; }
+.assembly-card > p { margin: 5px 0 0; font-size: .875rem; color: #74816c; }
+.paragraph-role { font-size: .8125rem; }
+.draft-card .question-head { justify-content: space-between; flex-wrap: wrap; }
+.placeholder-warning { color: #9b6134; font-size: .875rem; }
+.read-draft { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 2.1; font-size: 1rem; color: #324632; }
+.candidate-draft { max-height: 40dvh; overflow-y: auto; margin-top: 12px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: #f9fcf7; }
+.saved-draft p { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1rem; }
+.saved-draft .section-heading { justify-content: space-between; margin: 0 0 12px; flex-wrap: wrap; }
+.paper-preview { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.preview-lines { width: max-content; min-width: 100%; background: none; white-space: normal; min-height: 0; font-size: 1rem; line-height: 2.25; }
+.preview-row { display: grid; grid-template-columns: 24px minmax(max-content, 1fr); gap: 14px; border-bottom: 1px dotted #d9dfd0; min-height: 2.25em; }
+.preview-row > span:last-child { white-space: pre; }
+.line-number { display: block; border-right: 1px solid #e1e7da; padding-right: 7px; color: #97a18d; font: .75rem/3 system-ui, sans-serif; text-align: right; font-variant-numeric: tabular-nums; }
+.over-lines { color: #9d6335; }
+.check-item, .toggle-row { font-size: 1rem; }
+.final-rules h2 { font-size: 1.125rem; }
+.final-rules ol { padding-left: 1.4rem; }
+.final-rules li { margin-bottom: 9px; }
+.final-celebration { display: flex; gap: 15px; align-items: flex-start; text-align: left; }
+.final-celebration > .icon { width: 31px; height: 31px; color: #659253; }
+.final-celebration strong { font-size: 1rem; }
+.final-celebration p { font-size: 1rem; }
+.insight-kicker { display: block; margin-bottom: 11px; color: #72946a; font-size: .75rem; letter-spacing: .06em; }
+.insight-card > h2 { font-size: .9375rem; color: #4c6647; margin-bottom: 17px; }
+.insight-card > p:not(.mini-note) { font-size: 1rem; }
+.insight-card .mini-note { font-size: .875rem; }
+.insight-card.soft { background: #fbfcf9; }
+.essential-item { display: flex; gap: 10px; align-items: flex-start; margin: 13px 0; }
+.essential-item > span { display: grid; place-items: center; background: #e8efdf; color: #648052; width: 24px; min-width: 24px; height: 24px; border-radius: 7px; margin-top: 3px; font-size: .8125rem; font-weight: 600; }
+.essential-item p { margin: 0; font-size: 1rem; color: #65775b; line-height: 1.8; }
+.essential-item strong { display: block; color: #46613f; font-weight: 600; }
+.parent-tip summary { display: flex; align-items: center; gap: 8px; cursor: pointer; color: #62785a; font-size: .875rem; }
+.parent-tip summary .icon { width: 17px; height: 17px; }
+.parent-tip[open] p { margin: 14px 0 0; }
+.privacy-note { display: flex; gap: 9px; align-items: flex-start; padding: 5px 5px 0; color: #7a8770; }
+.privacy-note > .icon { width: 16px; height: 16px; margin-top: 5px; }
+.privacy-note > p { margin: 0; font-size: .8125rem; line-height: 1.9; }
+.app-footer { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 30px; padding-top: 15px; border-top: 1px solid #e3eadf; color: #839078; }
+.app-footer > span { font-size: .75rem; line-height: 1.8; max-width: 420px; }
+.app-footer .source-link { font-size: .8125rem; }
+.toast { opacity: 0; visibility: hidden; transform: translate(-50%, 10px); transition: opacity .15s ease, transform .15s ease, visibility .15s ease; }
+.toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.modal-open { overflow: hidden; }
+.modal p, .modal ul { font-size: 1rem; }
+.modal .mini-note { font-size: .875rem; }
+.modal .lead { margin: 0 0 20px; }
+.modal .icon-only { min-width: 40px; height: 40px; }
+.modal hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 16px; }
+.parent-list { padding-left: 24px; }
+.parent-list li { margin: 0 0 18px; padding-left: 4px; }
+.parent-list li p { margin: 5px 0 0; }
+.template-block { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #f8fbf5; margin: 16px 0; }
+.template-block h3 { font-size: .9375rem; color: #597748; margin-bottom: 7px; }
+.template-block p:not(:last-child) { margin-bottom: 20px; }
+.file-label { position: relative; cursor: pointer; }
+.file-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.file-label:focus-within { outline: 3px solid #d9985d; outline-offset: 4px; }
+.data-actions { align-items: stretch; }
+.data-actions > .button { flex: 1 1 220px; }
+.print-options > .button { flex: 1 1 210px; }
+.empty-state > .icon { width: 36px; height: 36px; color: #71926b; margin-bottom: 14px; }
+.empty-state h2 { font-size: 1.25rem; margin-bottom: 10px; }
+.empty-state p { font-size: 1rem; }
+
+@media (min-width: 1600px) {
+  .shell { grid-template-columns: 238px minmax(0, 1fr); gap: 42px; }
+  .workspace { grid-template-columns: minmax(0, 1fr) 278px; gap: 32px; }
+  .question-card { padding: 30px 32px 27px; }
+}
+@media (max-width: 1250px) {
+  .shell { grid-template-columns: 213px minmax(0, 1fr); gap: 26px; padding-inline: 24px; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .insight-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-top: 0; }
+  .page-heading:has(.hero-art) { padding-right: 250px; min-height: 190px; }
+  .hero-art { width: 250px; right: 5px; }
+  .sidebar { top: 22px; }
+}
+@media (max-width: 900px) {
+  .shell { gap: 22px; grid-template-columns: 193px minmax(0, 1fr); padding: 27px 20px 40px; }
+  .app-header { padding: 15px 20px; gap: 14px; }
+  .brand-text { font-size: 1rem; }
+  .header-actions { gap: 6px; }
+  .save-state { width: 100%; text-align: right; justify-content: flex-end; font-size: .75rem; }
+  .header-actions .button { min-height: 40px; padding: 7px 10px; font-size: .875rem; }
+  .step-link { padding: 12px 8px; gap: 9px; }
+  .step-title { font-size: .875rem; }
+  .step-subtitle { font-size: .75rem; }
+  .step-index { width: 28px; height: 28px; min-width: 28px; }
+  .page-heading:has(.hero-art) { padding-right: 135px; min-height: 157px; }
+  .hero-art { width: 161px; top: 9px; right: -11px; opacity: .88; }
+  h1 { font-size: 1.75rem; }
+  .question-card { padding: 23px 22px 20px; }
+  .insight-panel { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  html { scroll-padding-top: 16px; }
+  .app-header { min-height: 76px; padding: 13px 17px; gap: 12px; flex-wrap: wrap; }
+  .brand { gap: 9px; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 12px; }
+  .brand-mark svg { width: 25px; height: 25px; }
+  .brand-text { font-size: .9375rem; letter-spacing: .02em; }
+  .brand-subtitle { font-size: .75rem; letter-spacing: .04em; }
+  .header-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; max-width: none; width: 100%; justify-content: stretch; }
+  .header-actions .button { min-height: 40px; padding: 7px 9px; font-size: .875rem; border-radius: 7px; }
+  .header-actions .button svg { width: 14px; height: 14px; }
+  .save-state { grid-column: 1 / -1; justify-content: flex-start; font-size: .75rem; line-height: 1.4; gap: 4px; width: auto; margin-right: auto; }
+  .save-state svg { width: 13px; height: 13px; }
+  .shell { display: block; padding: 0 16px 26px; }
+  .sidebar { position: static; padding: 16px 0 19px; margin: 0 -16px 7px; border-bottom: 1px solid var(--line); background: #f0f5f0; }
+  .sidebar-label, .sidebar-foot { display: none; }
+  .progress-copy { display: block; margin: 0 21px 8px; font-size: .8125rem; }
+  .progress-track { margin: 0 21px 13px; height: 3px; }
+  .roadmap { flex-direction: row; gap: 8px; overflow-x: auto; padding: 2px 16px 4px; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #c6d8c9 transparent; }
+  .roadmap li { flex-shrink: 0; scroll-snap-align: center; }
+  .step-link { flex-shrink: 0; min-width: 165px; width: auto; padding: 9px 11px; gap: 9px; border-radius: 10px; background: rgba(255, 255, 255, .55); border-color: #e1e9df; }
+  .step-copy { flex: initial; }
+  .step-title { font-size: .875rem; }
+  .step-subtitle { font-size: .75rem; margin-top: 2px; }
+  .step-index { height: 26px; width: 26px; min-width: 26px; font-size: .75rem; }
+  .step-state { font-size: .75rem; }
+  .workspace { display: block; }
+  .page-heading { padding: 17px 1px 22px; }
+  .page-heading:has(.hero-art) { padding: 17px 107px 22px 1px; min-height: 155px; }
+  .hero-art { width: 129px; top: 24px; right: -9px; }
+  h1 { font-size: clamp(1.5rem, 5.7vw, 1.875rem); line-height: 1.6; }
+  .eyebrow { font-size: .75rem; margin-bottom: 8px; gap: 7px; flex-wrap: wrap; }
+  .lead { font-size: .875rem; line-height: 1.95; margin-top: 9px; }
+  .step-intro { font-size: 1rem; margin-bottom: 17px; padding: 14px; gap: 10px; }
+  .time-chip { font-size: .75rem; padding: 2px 7px; }
+  .question-card { border-radius: 14px; padding: 20px 18px 18px; margin-bottom: 14px; }
+  .question-head { gap: 8px; }
+  .question-label { font-size: 1rem; }
+  .question-number { width: 24px; height: 24px; min-width: 24px; font-size: .75rem; }
+  .question-help { font-size: 1rem; line-height: 1.9; margin-bottom: 13px; }
+  .field-input, .draft-editor { padding: 13px 13px; font-size: 1rem; min-height: 116px; border-radius: 8px; }
+  .draft-editor { min-height: 390px; line-height: 2; }
+  .field-input::placeholder, .draft-editor::placeholder { font-size: .875rem; }
+  .field-meta { align-items: flex-start; gap: 8px; }
+  .stem-button { font-size: .875rem; text-decoration-thickness: 1px; }
+  .char-count { font-size: .75rem; }
+  .hint-details { font-size: .875rem; }
+  .question-tip { font-size: .875rem; padding: 12px; }
+  .school-grid { gap: 9px; margin: 15px 0; }
+  .school-card { padding: 13px 12px; border-radius: 10px; }
+  .school-card h3 { font-size: .875rem; }
+  .school-card p { font-size: .875rem; line-height: 1.9; }
+  .school-card .source-link { font-size: .75rem; }
+  .source-link { font-size: .875rem; }
+  .choice-grid { grid-template-columns: minmax(0, 1fr); }
+  .bottom-nav { position: sticky; bottom: 0; z-index: 20; padding: 13px 16px max(13px, env(safe-area-inset-bottom)); margin: 22px -16px 0; background: rgba(250, 252, 249, .97); backdrop-filter: blur(8px); box-shadow: 0 -7px 18px rgba(55, 80, 50, .035); gap: 8px; border-top: 1px solid #dce7d9; }
+  .bottom-nav .button { min-height: 44px; padding: 9px 12px; font-size: .875rem; }
+  .bottom-nav .button-primary { min-width: 132px; }
+  .nav-caption { font-size: .75rem; max-width: 90px; }
+  .insight-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 25px; }
+  .insight-card { padding: 20px; border-radius: 14px; }
+  .insight-title { font-size: .9375rem; }
+  .section-heading { font-size: 1.0625rem; margin-top: 22px; }
+  .banner { font-size: .875rem; padding: 14px; border-radius: 10px; }
+  .check-item { font-size: 1rem; padding: 13px; }
+  .check-item small { font-size: .75rem; }
+  .toolbar .button, .print-options .button, .data-actions .button { font-size: .875rem; }
+  .paper-preview { padding: 18px; margin-block: 16px; }
+  .preview-lines { font-size: .875rem; }
+  .preview-row { gap: 11px; grid-template-columns: 21px minmax(max-content, 1fr); }
+  .line-number { line-height: 2.625; }
+  .assembly-card { border-radius: 13px; padding: 20px 18px; }
+  .assembly-grid { gap: 10px; }
+  .assembly-grid .assembly-card { padding: 15px 13px; }
+  .assembly-card > strong { font-size: .875rem; }
+  .assembly-card h3 { font-size: 1rem; }
+  .modal-backdrop { padding: 15px; align-items: center; }
+  .modal { padding: 23px 20px; max-height: calc(100dvh - 30px); border-radius: 16px; }
+  .modal-head h2 { font-size: 1.125rem; }
+  .modal p, .modal ul { font-size: 1rem; }
+  .toast { bottom: 89px; padding: 11px 16px; font-size: .8125rem; width: max-content; }
+  .final-celebration { padding: 23px 18px; }
+  .final-celebration h2 { font-size: 1.25rem; }
+  .school-card > strong { font-size: 1rem; }
+  .school-card > span:not(.school-card-icon):not(.school-card-tag):not(.school-card-choice) { font-size: .9375rem; }
+  .school-card-tag { font-size: .8125rem; margin-left: 5px; }
+  .memory-block > summary { flex-wrap: wrap; font-size: .875rem; }
+  .memory-text { font-size: 1rem; }
+  .app-footer { margin-top: 21px; gap: 8px; }
+  .app-footer > span { font-size: .75rem; }
+}
+@media (max-width: 380px) {
+  .brand-mark { width: 32px; height: 32px; }
+  .brand-text { font-size: .875rem; }
+  .app-header { flex-wrap: wrap; }
+  .header-actions { max-width: none; width: 100%; justify-content: flex-end; }
+  .save-state { width: auto; margin-right: auto; }
+  .brand-subtitle { font-size: .75rem; }
+  .page-heading:has(.hero-art) { padding-right: 85px; }
+  .hero-art { width: 105px; right: -11px; top: 30px; }
+  .school-grid { grid-template-columns: minmax(0, 1fr); }
+  .assembly-grid { grid-template-columns: minmax(0, 1fr); }
+  .question-card { padding-inline: 15px; }
+  .nav-caption { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+@page { size: A4 portrait; margin: 16mm; }
+@media print {
+  :root { background: white; color: #222; font-size: 11pt; }
+  body { min-width: 0; background: white; margin: 0; }
+  #app, .root, .app-header, .shell, .modal-backdrop, .toast { display: none !important; }
+  #print-root { display: block !important; }
+  .print-sheet { width: 100%; color: #222; line-height: 1.85; }
+  .print-sheet + .print-sheet { break-before: page; }
+  .print-heading { border-bottom: 2px solid #444; padding-bottom: 9mm; margin-bottom: 8mm; break-after: avoid; }
+  .print-heading h1 { font-size: 20pt; line-height: 1.5; }
+  .print-heading h2 { font-size: 15pt; }
+  .print-heading p { font-size: 9pt; margin: 3mm 0 0; }
+  .print-question { break-inside: avoid; margin: 0 0 7mm; }
+  .print-question h2, .print-question h3 { font-size: 11pt; margin: 0 0 2mm; }
+  .print-question p { font-size: 9pt; margin: 0 0 3mm; }
+  .print-answer { white-space: pre-wrap; overflow-wrap: anywhere; padding: 4mm; min-height: 21mm; border: 1px solid #aab2a7; line-height: 1.9; font-size: 10.5pt; }
+  .print-draft { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 2; font-size: 12pt; }
+  .print-footer { margin-top: 8mm; padding-top: 4mm; border-top: 1px solid #bbb; font-size: 8.5pt; line-height: 1.7; color: #555; break-inside: avoid; }
+  .print-question .blank-answer { min-height: 27mm; }
+  .practice-paper { margin: 0 0 6mm; border: 1pt solid #555; break-inside: avoid; }
+  .practice-line { height: 11mm; border-bottom: .5pt dotted #a7aca0; }
+  .practice-line:last-child { border-bottom: 0; }
+  .print-checks { padding-top: 6mm; margin-top: 8mm; border-top: .5pt solid #ccc; break-inside: avoid; }
+  .print-checks h2 { font-size: 11pt; margin-bottom: 2mm; }
+  .print-checks p { font-size: 9pt; }
+  .print-sheet ul { padding-left: 5mm; }
+  a { color: #222; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <div id="app"><p style="padding:32px">ノートを準備しています…</p></div>
+  <div id="modal-root"></div>
+  <div id="print-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p>このノートを使うには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+  <script>(()=>{
+const APP_VERSION = 1;
+const STORAGE_KEY = 'yotsuba-michishirube-v1';
+const OFFICIAL = {
+  admissions: 'https://www.yotsuba-ss.ed.jp/briefing_session.html',
+  form: 'https://yotsuba-ss.ed.jp/setumeikai/siganriyu2026.pdf',
+  policy: 'https://www.yotsuba-ss.ed.jp/information.html',
+  guide: 'https://yotsuba-ss.ed.jp/setumeikai/schoolguide1026.pdf',
+  requirements: 'https://yotsuba-ss.ed.jp/setumeikai/zisshiyoko2026.pdf',
+  checked: '2026年11月28日',
+};
+const STEPS = [
+  {title:'気持ちのたね', subtitle:'好き・気になるを見つける', heading:'まずは、好きなことから。', lead:'立派な文章にしなくて大丈夫。あなたの「好き」や「もっと知りたい」を、短い言葉で集めよう。', minutes:'5分くらい', fields:['interest','spark'], tip:'「なぜ？」で止まったら、「どんなとき？」を思い出そう。', parent:'「最近、楽しそうだったのはどんなとき？」と聞いてみてください。言葉を先回りせず、お子さんが話すのを待ちましょう。'},
+  {title:'自分のエピソード', subtitle:'経験の中の工夫を見つける', heading:'あなたが動いた、その場面。', lead:'大きな賞や特別な経験でなくても大丈夫。自分で考えて取り組んだ場面を、一つ思い出そう。', minutes:'10分くらい', fields:['experience','challenge','effort','result','learning'], tip:'「頑張った」の中身を見つけよう。何を、どんなふうに変えたり、続けたりした？', parent:'授業・係・習い事・家でのことなど、出来事を思い出す手助けを。結果を大きく見せたり、本人が言っていない気持ちを足したりする必要はありません。'},
+  {title:'四ツ葉とのつながり', subtitle:'この学校を選ぶ理由を考える', heading:'「四ツ葉で学びたい」を見つけよう。', lead:'学校のどんなところが、自分の気持ちとつながるかな。学校のことと、自分のことを結びつけよう。', minutes:'10分くらい', fields:['school','fit'], tip:'学校の特徴を書いたら、そのあとに「私にとって、なぜ魅力なのか」を続けよう。', parent:'「学校の特徴をもう一つ」より、「それの、どこがあなたにとって魅力？」と聞くと、本人の志願理由に近づきます。'},
+  {title:'入学後の一歩', subtitle:'したいことを行動にする', heading:'入学したら、何をしよう。', lead:'やってみたいことを、一つにしぼってみよう。「頑張る」を、実際にすることに変えるのがコツ。', minutes:'5〜10分くらい', fields:['plan','action','future'], tip:'将来の職業が決まっていなくても大丈夫。伸ばしたい力や、大切にしたい姿勢も目標になるよ。', parent:'まだ決まっていない将来の夢を無理に決めなくて大丈夫です。「どんな力がついたらうれしい？」と聞いてみましょう。'},
+  {title:'下書きを組み立てる', subtitle:'集めた言葉を文章にする', heading:'言葉をつないで、下書きに。', lead:'集めたメモを並べてみよう。短いメモは文に直し、つながりを整えると、あなたの志願理由になるよ。', minutes:'10〜15分くらい', fields:[], tip:'「学びたいですと考え」のように文がつながっていないところは、自分の言葉で言い直そう。', parent:'大人らしい表現に置き換えるより、本人が意味を説明できる言葉を大切にしてください。型をそのまま使う必要はありません。'},
+  {title:'見直して仕上げる', subtitle:'読んで、確かめて、書き写す', heading:'自分の言葉で、伝わるかな。', lead:'声に出して読んでみよう。「これは自分の気持ちだ」と思えたら、公式用紙への清書に進もう。', minutes:'10分くらい', fields:[], tip:'長い文は、途中で二つに分けてみよう。読みやすい言葉と、実際の自分の気持ちが大切。', parent:'最後は本人が声に出して読み、内容を説明できるか確認します。提出は公式A4様式への本人直筆です。保護者氏名は保護者が記入してください。'},
+];
+const FIELDS = {
+  interest:{label:'今、好きなことや、もっと知りたいことは？', help:'教科、本、スポーツ、ものづくり、生き物、身近な疑問。どんなことでも大丈夫。', placeholder:'好きなこと、気になっていることを一つ書いてみよう。', prompt:'時間を忘れて取り組むことはある？　人に話したくなることは？', stem:'私が好きなことは、【好きなこと】です。', role:'材料メモ'},
+  spark:{label:'そのことの、どんなところがおもしろい？', help:'「好き」と感じた場面を思い出そう。できたとき、分かったとき、誰かと考えたとき…。', placeholder:'おもしろいと感じた場面や、その理由を書いてみよう。', prompt:'最近「なるほど」「やってみたい」と感じたのは、どんなとき？', stem:'特に、【おもしろいところ】にひかれています。', role:'材料メモ'},
+  experience:{label:'これまで、自分から取り組んだことは？', help:'いつ、どこで、何をしたか。一つの出来事にしぼってみよう。', placeholder:'授業・係や委員会・習い事・家でのことなど。', prompt:'頼まれる前にしたこと、もっとよくしようとしたことはある？', stem:'私は、【いつ・どこで・取り組んだこと】に取り組みました。'},
+  challenge:{label:'難しかったことや、困ったことは？', help:'特に思い付かなければ、空欄のままで大丈夫。', placeholder:'最初にうまくいかなかったこと、続けるのが難しかったこと。', prompt:'最初からうまくいった？　途中で困った場面は？', stem:'はじめは、【難しかったこと】が難しかったです。', optional:true},
+  effort:{label:'自分で考えて、どんな工夫をした？', help:'「頑張った」をくわしく。やり方を変えた、調べた、練習した、相談した…。', placeholder:'自分がした行動を、具体的に書いてみよう。', prompt:'どうやって？　何回くらい？　前と変えたところは？　覚えている事実だけでOK。', stem:'そこで私は、【自分で考えてしたこと】。'},
+  result:{label:'その後、何が変わった？', help:'結果だけでなく、考えや行動の変化でもOK。思い付かなければ空欄でも大丈夫。', placeholder:'できるようになったこと、次に試したくなったことなど。', prompt:'うまくいかなくても、次につながる発見はあった？', stem:'その結果、【変わったこと】。', optional:true},
+  learning:{label:'その経験から、どんなことに気付いた？', help:'これからも大切にしたいことや、もっと伸ばしたいことを考えよう。', placeholder:'「この経験から、〜」と続けてみよう。', prompt:'もう一度同じことをするとしたら、何を大切にしたい？', stem:'この経験から、【気付いたこと・大切にしたいこと】。'},
+  school:{label:'四ツ葉学園の、どんなところにひかれた？', help:'学校案内や説明会で実際に確かめた、授業・活動・学び方から考えよう。', placeholder:'学校の学びや活動と、ひかれたところを書いてみよう。', prompt:'「この学校で学んでみたい」と思ったのは、どんな話を聞いたとき？', stem:'私が貴校にひかれたのは、【学校の学びや活動・ひかれたところ】です。'},
+  fit:{label:'それが、自分に合っていると思うのはなぜ？', help:'好きなこと、これまでの経験、これから挑戦したいこととつなげよう。', placeholder:'自分にとって、なぜその学びが大切なのか書いてみよう。', prompt:'その授業や活動の中で、あなたは何をしていそう？　どんな力を伸ばしたい？', stem:'その理由は、【自分の気持ちや経験とのつながり】からです。'},
+  plan:{label:'入学したら、特に取り組みたいことは？', help:'調べたいテーマ、身に付けたい力、参加したい活動。まずは一つ考えよう。', placeholder:'「入学後は、〜」と書き始めてもいいよ。', prompt:'四ツ葉の学びの中で、何について調べたり、誰と学んだりしたい？', stem:'入学後は、【特に取り組みたいこと】。'},
+  action:{label:'そのために、自分からどんな行動をしたい？', help:'調べる、質問する、試す、練習する、話し合う、発表する。行動を具体的に。', placeholder:'「そのために、〜」と、最初の一歩を書いてみよう。', prompt:'「頑張る」を使わずに言うと、何をすることになる？', stem:'そのために、【実際にしたい行動】。'},
+  future:{label:'6年間で、どんな自分になりたい？', help:'職業が決まっていなくても大丈夫。身に付けたい力や、周りとの関わり方でも書けるよ。', placeholder:'今の自分から、伸ばしたいところを考えてみよう。', prompt:'6年後、どんなことができたらうれしい？　誰にどう役立ちたい？', stem:'6年間の学びを通して、【目指す自分】。'},
+};
+const FIELD_IDS = Object.keys(FIELDS);
+const CHECKS = [
+  {id:'reason',text:'なぜ四ツ葉学園で学びたいのかが、伝わる。'},
+  {id:'plan',text:'入学後にしたいことを、自分の行動とともに書いた。'},
+  {id:'connection',text:'学校の特徴と、自分の気持ちや経験がつながっている。'},
+  {id:'truth',text:'実際の自分の経験・考え・気持ちを、正直に書いた。'},
+  {id:'source',text:'学校について書いた内容を、公式案内などで確かめた。'},
+  {id:'voice',text:'声に出して読み、自分で意味を説明できた。'},
+  {id:'clear',text:'同じ内容の繰り返し、誤字、読みにくい文を直した。'},
+];
+const SCHOOL_CARDS = [
+  {id:'inquiry',icon:'search',name:'問いを見つけ、探究する',tag:'みらい探究',text:'自分で見つけた課題について、調べ、解決策を考えて提案する学び。',question:'身近な「どうして？」を、どんな方法で調べてみたい？'},
+  {id:'global',icon:'globe',name:'世界とつながる',tag:'グローバル教育',text:'異なる文化や考え方に触れ、相手と伝え合いながら視野を広げる学び。',question:'違う文化の人と、どんなことを話したり一緒に考えたりしたい？'},
+  {id:'together',icon:'people',name:'仲間と、学び合う',tag:'共同・共生',text:'友達の考えや個性を認め合い、互いの力を生かして学ぶ姿勢を大切に。',question:'友達と力を合わせた経験を、どんな学びにつなげたい？'},
+  {id:'self',icon:'sprout',name:'自分で決めて、続ける',tag:'6年間の一貫教育',text:'自ら学び続ける力を育て、夢や希望に向けて挑戦する6年間。',question:'6年間かけて、どんな力を少しずつ伸ばしていきたい？'},
+];
+function initialState(){return {version:APP_VERSION,step:0,answers:Object.fromEntries(FIELD_IDS.map(k=>[k,''])),includeExperience:true,schoolHints:[],draft:'',draftSource:'',history:[],checks:Object.fromEntries(CHECKS.map(c=>[c.id,false])),previewCols:32,savedAt:null};}
+const cleanString=(v,max=6000)=>typeof v==='string'?v.slice(0,max):'';
+function normalizeState(raw){
+  if(!raw || typeof raw!=='object' || Array.isArray(raw) || raw.version!==APP_VERSION || !raw.answers || typeof raw.answers!=='object' || Array.isArray(raw.answers)) throw new Error('このアプリで保存したバックアップを選んでください。');
+  const s=initialState();
+  for(const k of FIELD_IDS)s.answers[k]=cleanString(raw.answers[k]);
+  s.step=Number.isInteger(raw.step)?Math.max(0,Math.min(5,raw.step)):0;
+  s.includeExperience=raw.includeExperience!==false;
+  s.schoolHints=Array.isArray(raw.schoolHints)?raw.schoolHints.filter(k=>SCHOOL_CARDS.some(c=>c.id===k)):[];
+  s.draft=cleanString(raw.draft,100000);s.draftSource=cleanString(raw.draftSource,500000);
+  s.history=Array.isArray(raw.history)?raw.history.slice(0,5).filter(h=>h && typeof h.text==='string').map(h=>({text:cleanString(h.text,100000),date:cleanString(h.date,40)})):[];
+  for(const c of CHECKS)s.checks[c.id]=Boolean(raw.checks?.[c.id]);
+  s.previewCols=Number.isInteger(raw.previewCols)?Math.max(18,Math.min(48,raw.previewCols)):32;
+  s.savedAt=typeof raw.savedAt==='string'?raw.savedAt:null;
+  return s;
+}
+function escapeHTML(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function countChars(v){return [...String(v).replace(/[\r\n]/g,'')].length;}
+function hasPlaceholders(v){return /【[^】]*】|\[[^\]]*\]/.test(v);}
+function sentence(v){const t=String(v||'').trim();if(!t)return '';return /[。！？!?」』）)]$/.test(t)?t:t+'。';}
+function answerFingerprint(s){return JSON.stringify([s.includeExperience,...FIELD_IDS.map(k=>s.answers[k])]);}
+function buildDraft(s){
+  const a=s.answers;
+  const present=(k,label)=>a[k].trim()?sentence(a[k]):`【まだ書いていない：${label}】`;
+  const blocks=[{title:'はじめ｜四ツ葉で学びたい理由',text:[present('school','学校のどこにひかれたか'),present('fit','自分にとっての理由')].join('')}];
+  if(s.includeExperience){
+    const any=['experience','challenge','effort','result','learning'].some(k=>a[k].trim());
+    blocks.push({title:'経験｜自分で考え、取り組んだこと',text:any?['experience','challenge','effort','result','learning'].map(k=>sentence(a[k])).filter(Boolean).join(''):'【まだ書いていない：自分の経験（書かないときは、経験を入れる設定をOFFに）】'});
+  }
+  blocks.push({title:'入学後｜したいことと具体的な行動',text:[present('plan','入学後にしたいこと'),present('action','自分からしたい行動')].join('')});
+  blocks.push({title:'むすび｜6年間で目指す自分',text:present('future','6年間で目指す自分')});
+  return {blocks,text:blocks.map(b=>'　'+b.text).join('\n\n')};
+}
+function stepDone(s,n){
+  const filled=k=>Boolean(s.answers[k].trim())&&!hasPlaceholders(s.answers[k]);
+  if(n===0)return ['interest','spark'].every(filled);
+  if(n===1)return !s.includeExperience||['experience','effort','learning'].every(filled);
+  if(n===2)return ['school','fit'].every(filled);
+  if(n===3)return ['plan','action','future'].every(filled);
+  if(n===4)return Boolean(s.draft.trim())&&!hasPlaceholders(s.draft);
+  return stepDone(s,4)&&CHECKS.every(c=>s.checks[c.id]);
+}
+function wrapForPreview(text,cols=32){
+  // This intentionally estimates character positions, not handwriting or official formatting.
+  const rows=[];
+  const paragraphs=String(text).split(/\n\s*\n/).filter(p=>p.trim());
+  for(const paragraph of paragraphs){
+    for(const line of paragraph.split('\n')){
+      const chars=[...line];
+      if(!chars.length){rows.push('');continue;}
+      while(chars.length)rows.push(chars.splice(0,cols).join(''));
+    }
+  }
+  return rows;
+}
+function rememberDraft(s,text){
+  if(!text.trim())return;
+  if(s.history[0]?.text!==text)s.history.unshift({text,date:new Date().toISOString()});
+  s.history=s.history.slice(0,5);
+}
+
+const esc=escapeHTML;
+
+const ICONS={
+ clover:'<path d="M12 12C3 13 1 7 5 4c3-2 6 0 7 4 1-4 4-6 7-4 4 3 2 9-7 8Zm0 0c-9-1-11 5-7 8 3 2 6 0 7-4 1 4 4 6 7 4 4-3 2-9-7-8Z"/>',
+ check:'<path d="m5 12 4 4L19 6"/>',
+ book:'<path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2V5Z"/><path d="M12 7v14"/>',
+ save:'<path d="M5 3h12l4 4v14H3V3h2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/>',
+ print:'<path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6z"/><path d="M17 11h1"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+ copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/>',
+ close:'<path d="m6 6 12 12M18 6 6 18"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/>',
+ sprout:'<path d="M12 21v-9c-7 0-9-4-9-8 6 0 9 3 9 8 0-6 3-9 9-9 0 6-3 9-9 9"/>',
+ search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+ people:'<circle cx="9" cy="7" r="3"/><path d="M3 21v-4a6 6 0 0 1 12 0v4M16 4a3 3 0 0 1 0 6m2 3c3 1 3 4 3 8"/>',
+ pencil:'<path d="m15 4 5 5M3 21l5-1L21 7a2 2 0 0 0-5-5L3 15v6Z"/>',
+ heart:'<path d="M12 21 3 12C-2 5 7-1 12 6c5-7 14-1 9 6l-9 9Z"/>',
+};
+const icon=(name,cls='')=>`<svg class="icon ${cls}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||ICONS.book}</svg>`;
+const app=document.querySelector('#app');
+const modalRoot=document.querySelector('#modal-root');
+const printRoot=document.querySelector('#print-root');
+let state=initialState(),saveTimer=null,toastTimer=null,storageOk=true,pendingImport=null,modalFocus=null;
+let initialReadError=false;
+try{const stored=localStorage.getItem(STORAGE_KEY);if(stored)state=normalizeState(JSON.parse(stored));}catch{initialReadError=true;storageOk=false;}
+function saveSoon(){
+ clearTimeout(saveTimer);setSaveLabel('保存中…');saveTimer=setTimeout(saveNow,300);
+}
+function saveNow(){
+ clearTimeout(saveTimer);state.savedAt=new Date().toISOString();
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));storageOk=true;setSaveLabel('この端末に保存済み');}
+ catch{storageOk=false;setSaveLabel('保存できません・データ保存を開いてください');}
+}
+function setSaveLabel(s){document.querySelectorAll('[data-save-status]').forEach(e=>{e.textContent=s;e.classList.toggle('save-error',!storageOk);});}
+function toast(s){const el=document.querySelector('#toast');clearTimeout(toastTimer);el.textContent=s;el.classList.add('show');toastTimer=setTimeout(()=>el.classList.remove('show'),4200);}
+function dateLabel(d){try{return new Intl.DateTimeFormat('ja-JP',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tokyo'}).format(new Date(d));}catch{return '保存した下書き';}}
+function header(){return `<header class="app-header"><a href="#step-1" class="brand" data-action="step" data-step="0" aria-label="四ツ葉へのみちしるべ 最初のステップへ"><span class="brand-mark">${icon('clover')}</span><span class="brand-text">四ツ葉へのみちしるべ<span class="brand-subtitle">自分の言葉でつくる、志願理由ノート</span></span></a><div class="header-actions"><span class="save-state">${icon('check')}<span data-save-status>${storageOk?(state.savedAt?'この端末に保存済み':'この端末に自動保存'):'保存を確認してください'}</span></span><button type="button" class="button button-quiet" data-action="parent">${icon('heart')}<span>おうちの方へ</span></button><button type="button" class="button button-secondary" data-action="data">${icon('save')}<span>データ保存</span></button></div></header>`;}
+function sidebar(){const done=STEPS.filter((_,i)=>stepDone(state,i)).length;return `<aside class="sidebar"><div class="sidebar-label">YOUR ROADMAP <span>自分のペースで進もう</span></div><div class="progress-copy"><strong data-progress-count>${done}</strong> / 6 ステップ</div><div class="progress-track" role="progressbar" aria-label="材料と見直しの進み具合" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="6"><div class="progress-bar" style="width:${done/6*100}%"></div></div><nav class="roadmap" aria-label="志願理由の6ステップ">${STEPS.map((s,i)=>`<button type="button" class="step-link ${state.step===i?'is-active':''} ${stepDone(state,i)?'is-complete':''}" data-action="step" data-step="${i}" ${state.step===i?'aria-current="step"':''}><span class="step-index">${String(i+1).padStart(2,'0')}</span><span class="step-copy"><span class="step-title">${s.title}</span><span class="step-subtitle">${s.subtitle}</span></span><span class="step-state" aria-label="${stepDone(state,i)?'材料あり':''}">${stepDone(state,i)?icon('check'):''}</span></button>`).join('')}</nav><div class="sidebar-foot"><span class="sidebar-note-icon">${icon('sprout')}</span><strong>小さな言葉から、<br>あなたらしい理由へ。</strong><p>途中で休んでも大丈夫。<br>どのステップにも戻れます。</p><button class="source-link" data-action="print-menu">質問シートを印刷する</button></div></aside>`;}
+function render(){
+ app.innerHTML=header()+`<div class="shell">${sidebar()}<main class="workspace" id="main"><div class="main-column"><div class="page-heading"><div><div class="eyebrow">STEP ${String(state.step+1).padStart(2,'0')} <span>／ 06</span></div><h1 id="page-title" tabindex="-1">${STEPS[state.step].heading}</h1><p class="lead">${STEPS[state.step].lead}</p><span class="time-chip">${icon('pencil')}${STEPS[state.step].minutes}・途中で保存してOK</span></div>${state.step===0?'<div class="hero-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="300" height="210" viewBox="0 0 300 210" fill="none" role="img" aria-label="言葉のたねがノートに育つイラスト">  <path d="M27 128c-4-34 19-70 49-83 28-11 55-4 78-14 34-15 74 2 87 32 16 38 31 65 7 95-24 31-55 22-97 27-38 6-115-3-124-57Z" fill="#E5F0E5"/>  <path d="M35 160c33 24 53-8 80 2 18 7 29 19 49 13 14-5 23-20 44-19" stroke="#BED8C1" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 7"/>  <ellipse cx="146" cy="173" rx="71" ry="8" fill="#CBDFCC" fill-opacity=".55"/>  <g transform="rotate(-8 142 108)">    <rect x="83" y="37" width="118" height="139" rx="10" fill="#BCD4BC"/>    <rect x="79" y="33" width="118" height="139" rx="10" fill="#FDFEFA" stroke="#D5E2D0" stroke-width="1.5"/>    <path d="M99 33v139" stroke="#E1EADB" stroke-width="1.5"/>    <path d="M115 68h60M115 85h48M115 102h60M115 119h42M115 136h50" stroke="#D5E3D0" stroke-width="3" stroke-linecap="round"/>    <rect x="87" y="48" width="5" height="7" rx="2.5" fill="#96B495"/>    <rect x="87" y="73" width="5" height="7" rx="2.5" fill="#96B495"/>    <rect x="87" y="98" width="5" height="7" rx="2.5" fill="#96B495"/>    <rect x="87" y="123" width="5" height="7" rx="2.5" fill="#96B495"/>    <rect x="87" y="148" width="5" height="7" rx="2.5" fill="#96B495"/>  </g>  <g transform="rotate(30 196 112)">    <path d="M190 70h13v87l-6.5 15-6.5-15V70Z" fill="#E9AB6F"/>    <path d="M190 70h5v87l1.5 15-6.5-15V70Z" fill="#D98B49"/>    <path d="M190 157h13l-6.5 15-6.5-15Z" fill="#F3D8AB"/>    <path d="m193.5 165 3 7 3-7h-6Z" fill="#52725A"/>    <path d="M190 70a6.5 6.5 0 0 1 13 0v9h-13v-9Z" fill="#618564"/>    <path d="M190 79h13v5h-13v-5Z" fill="#B4CDB1"/>  </g>  <g transform="translate(231 52) rotate(15)">    <path d="M0 7c-5-9-20-13-21-2-1 12 12 18 21 18V7Z" fill="#6A946F"/>    <path d="M0 7c5-9 20-13 21-2 1 12-12 18-21 18V7Z" fill="#89AB83"/>    <path d="M0 7c-5 0-18-3-18-14 0-9 12-11 18 2V7Z" fill="#9CBA90"/>    <path d="M0 7c5 0 18-3 18-14 0-9-12-11-18 2V7Z" fill="#597F5E"/>    <path d="M0 9c2 12 1 21-5 29" stroke="#597F5E" stroke-width="2.5" stroke-linecap="round"/>  </g>  <path d="M54 68c-3-7-9-8-11-2-2 5 5 12 11 14 6-3 11-9 8-13-3-4-6-2-8 1Z" fill="#D8A16B"/>  <path d="M251 134v9M246.5 138.5h9" stroke="#9CBA94" stroke-width="2" stroke-linecap="round"/>  <path d="M64 146v7M60.5 149.5h7" stroke="#97B88D" stroke-width="2" stroke-linecap="round"/>  <circle cx="217" cy="181" r="3.5" fill="#D8AC7D"/>  <circle cx="70" cy="30" r="2.5" fill="#AAC79E"/></svg></div>':''}</div>${stepContent()}${bottomNav()}<footer class="app-footer"><span>伊勢崎市立四ツ葉学園中等教育学校 志願理由書の学習サポート（非公式）</span><button type="button" class="source-link" data-action="sources">公式資料・作成のルール</button></footer></div>${insight()}</main></div>`;
+ document.title=`${STEPS[state.step].title}｜四ツ葉へのみちしるべ`;
+ updatePreview();
+ const roadmap=document.querySelector('.roadmap');const activeStep=roadmap?.querySelector('.is-active');
+ if(roadmap&&activeStep&&matchMedia('(max-width: 760px)').matches)roadmap.scrollLeft+=activeStep.getBoundingClientRect().left-roadmap.getBoundingClientRect().left-16;
+}
+function question(k,index){const f=FIELDS[k];return `<section class="question-card"><div class="question-head"><span class="question-number">${String(FIELD_IDS.indexOf(k)+1).padStart(2,'0')}</span><div><label class="question-label" for="field-${k}">${f.label}</label>${f.optional?'<span class="optional-label">思い付いたら</span>':''}${f.role?`<span class="optional-label">${f.role}</span>`:''}</div></div><p class="question-help" id="help-${k}">${f.help}</p><div class="textarea-wrap"><textarea class="field-input" id="field-${k}" data-field="${k}" aria-describedby="help-${k}" rows="${k==='school'||k==='fit'?4:3}" maxlength="6000" placeholder="${f.placeholder}">${esc(state.answers[k])}</textarea></div><div class="field-meta"><button type="button" class="stem-button" data-action="stem" data-field-id="${k}">${icon('pencil')}書き出しの型を入れる</button><span class="char-count" data-count="${k}">${countChars(state.answers[k])}字</span></div><details class="hint-details"><summary>うまく思い付かないときは</summary><p>${f.prompt}</p><p class="mini-note">短い言葉やメモでも大丈夫。あとで文に直せるよ。</p></details></section>`;}
+function stepContent(){
+ if(state.step<4){
+  let before='';
+  if(state.step===0)before='<div class="step-intro">'+icon('book')+'<div><strong>今日のゴールは、気持ちのたねを2つ。</strong><p>ここは自分を知るためのメモ。全部を志願理由書に入れる必要はないよ。</p></div></div>';
+  if(state.step===1)before=`<div class="banner"><strong>経験は、書きたいときに加えよう。</strong><p>公式の案内では、これまで頑張ったことは任意です。経験を入れずに組み立てることもできます。</p><label class="toggle-row"><input type="checkbox" id="include-experience" ${state.includeExperience?'checked':''}> 下書きに、この経験を入れる</label></div>`;
+  if(state.step===2)before=schoolCards()+memoryCard('気持ちのたねを振り返る',['interest','spark','learning']);
+  if(state.step===3)before=memoryCard('自分と四ツ葉のつながり',['school','fit']);
+  return before+STEPS[state.step].fields.map(question).join('')+(state.step===2?`<div class="mini-note official-inline">学校の情報は、<a href="${OFFICIAL.policy}" target="_blank" rel="noopener noreferrer">公式の学校紹介</a>や<a href="${OFFICIAL.guide}" target="_blank" rel="noopener noreferrer">スクールガイド</a>でも確かめよう。</div>`:'');
+ }
+ return state.step===4?assembly():review();
+}
+function schoolCards(){return `<section class="school-section"><div class="section-heading"><h2>気になる学びを、のぞいてみよう</h2><span class="badge">学校公式情報をもとに要約</span></div><div class="school-grid">${SCHOOL_CARDS.map(c=>`<button type="button" class="school-card ${state.schoolHints.includes(c.id)?'is-selected':''}" data-action="school-hint" data-hint="${c.id}" aria-pressed="${state.schoolHints.includes(c.id)}"><span class="school-card-icon">${icon(c.icon)}</span><span class="school-card-tag">${c.tag}</span><strong>${c.name}</strong><span>${c.text}</span><span class="school-card-choice">${state.schoolHints.includes(c.id)?'考えるヒントに選択中':'気になる'}</span></button>`).join('')}</div><div id="school-hint-detail">${selectedHints()}</div><p class="mini-note">選んだだけでは下書きに入りません。どこにひかれたかを、下の質問に自分の言葉で書こう。活動内容は変更される場合があります。</p></section>`;}
+function selectedHints(){return state.schoolHints.map(k=>{const c=SCHOOL_CARDS.find(c=>c.id===k);return `<div class="question-tip"><strong>${c.tag}の問い</strong><p>${c.question}</p></div>`;}).join('');}
+function memoryCard(title,keys){const filled=keys.filter(k=>state.answers[k].trim());if(!filled.length)return '';return `<details class="memory-block"><summary>${icon('book')}${title}<span>${filled.length}つのメモ</span></summary>${filled.map(k=>`<div><p class="memory-label">${FIELDS[k].label}</p><p class="memory-text">${esc(state.answers[k])}</p></div>`).join('')}</details>`;}
+function assembly(){
+ const stale=state.draft&&state.draftSource!==answerFingerprint(state);
+ return `<div class="assembly-grid"><div class="assembly-card"><span class="paragraph-role">はじめ</span><strong>四ツ葉で学びたい理由</strong><p>学校の魅力と、自分とのつながり。</p></div>${state.includeExperience?'<div class="assembly-card"><span class="paragraph-role">自分の経験</span><strong>自分で考え、取り組んだこと</strong><p>場面・工夫・気付きをつなぐ。</p></div>':''}<div class="assembly-card"><span class="paragraph-role">入学後</span><strong>したいことと、行動</strong><p>どんなことに、どう取り組む？</p></div><div class="assembly-card"><span class="paragraph-role">むすび</span><strong>6年間で目指す自分</strong><p>身に付けたい力や、大切な姿勢。</p></div></div><p class="mini-note">この順番は、書きやすくするための一例です。学校指定の段落数ではありません。</p><div class="toolbar"><button class="button button-primary" data-action="assemble">${icon('pencil')}${state.draft?'メモから組み立て直す':'メモから下書きをつくる'}</button><button class="button button-quiet" data-action="templates">書き方の型を見る</button>${state.history.length?'<button class="button button-quiet" data-action="history">前の下書き</button>':''}</div>${stale?'<div class="banner compact">メモが変わっています。編集した下書きはそのまま残しています。必要なら「組み立て直す」を使ってね。</div>':''}<section class="question-card draft-card"><div class="question-head"><div><label class="question-label" for="draft">あなたの下書き</label><p class="question-help">メモを文に直し、同じ内容を整理して、声に出して読める文章にしよう。</p></div><span class="badge">自由に編集できます</span></div><textarea id="draft" class="draft-editor" data-draft rows="15" maxlength="100000" placeholder="「メモから下書きをつくる」を押すか、ここに自分で文章を書いてみよう。">${esc(state.draft)}</textarea><div class="draft-stats"><strong data-draft-count>${countChars(state.draft)}字</strong><span>改行を除く・空白を含む</span><span class="placeholder-warning" data-placeholder-warning>${hasPlaceholders(state.draft)?'【 】の中を、自分の言葉に直そう':''}</span></div><p class="mini-note">入力した言葉を並べるだけなので、短いメモはそのまま残ります。入力にない経験や成果を付け加える機能はありません。</p></section>${memoryCard('段落に使うメモを見返す',['school','fit',...(state.includeExperience?['experience','challenge','effort','result','learning']:[]),'plan','action','future'])}<div class="toolbar"><button class="button button-secondary" data-action="copy">${icon('copy')}本文をコピー</button><button class="button button-quiet" data-action="text-download">文章を保存</button></div>`;
+}
+function review(){
+ if(!state.draft.trim())return `<div class="empty-state">${icon('book')}<h2>まずは、下書きをつくろう。</h2><p>前のステップでメモを文章にしてから、ここで確かめよう。</p><button class="button button-primary" data-action="step" data-step="4">下書きを組み立てる</button></div>`;
+ const checked=CHECKS.filter(c=>state.checks[c.id]).length;
+ return `${hasPlaceholders(state.draft)?'<div class="banner"><strong>【 】の中に、まだ書きかけの場所があります。</strong><p>「下書きを直す」に戻って、自分の言葉に置き換えよう。</p></div>':''}<section class="question-card"><div class="section-heading"><h2>声に出して、読んでみよう</h2><button class="button button-quiet" data-action="step" data-step="4">${icon('pencil')}下書きを直す</button></div><div class="read-draft">${esc(state.draft)}</div><div class="draft-stats"><strong>${countChars(state.draft)}字</strong><span>文字数は文章の長さを見るための目安です。</span></div></section><section class="question-card"><div class="section-heading"><h2>自分で確かめること</h2><span class="badge" data-check-count>${checked} / ${CHECKS.length} 確認</span></div><p class="question-help">読んで確かめたものにチェックしよう。文章の点数ではないよ。</p><div class="checklist">${CHECKS.map(c=>`<label class="check-item"><input type="checkbox" data-check="${c.id}" ${state.checks[c.id]?'checked':''}><span>${c.text}</span></label>`).join('')}</div><div id="finish-note">${finishNote()}</div></section><section class="question-card"><div class="section-heading"><h2>13行で、分量を見てみよう</h2><span class="badge">練習用の目安</span></div><p class="question-help">公式用紙の本文は13行です。1行に書く字数を変えて、分量をざっくり確かめよう。</p><div class="form-row"><label for="preview-cols">1行あたりの字数</label><input id="preview-cols" type="number" min="18" max="48" step="1" value="${state.previewCols}" data-cols><span>字で試す</span></div><p class="mini-note">この字数は自分で調整する練習用の設定です。公式の字数制限ではありません。手書きの字幅や句読点の置き方は再現していません。</p><div class="paper-preview"><div class="preview-lines" id="line-preview"></div></div><p class="mini-note" id="line-estimate"></p><p class="question-tip">最後は、公式用紙に自分の字で試し書きして、読みやすく収まるか確かめよう。</p></section><section class="question-card final-rules"><h2>清書するときに</h2><ol><li>公式サイトの<strong>A4の様式2</strong>を用意する。</li><li>本文は<strong>本人が読みやすい字で直筆</strong>する。日付は記入した日。</li><li>保護者氏名は、<strong>保護者が記入</strong>する。</li><li><strong>白黒コピーを提出</strong>し、原本は本人が保管する。</li></ol><p class="mini-note">英語による発表の希望欄については、該当する場合に公式要項と様式の注意を確認してください。</p><div class="toolbar"><a class="button button-primary" href="${OFFICIAL.form}" target="_blank" rel="noopener noreferrer">${icon('download')}公式の志願理由書を開く</a><button class="button button-secondary" data-action="print-draft">${icon('print')}下書きを印刷・PDF保存</button></div><p class="mini-note">このアプリの印刷は練習・下書き用です。提出には公式様式を使ってください。</p></section><div class="toolbar"><button class="button button-secondary" data-action="copy">${icon('copy')}本文をコピー</button><button class="button button-quiet" data-action="print-menu">質問シート・練習紙を印刷</button></div>`;
+}
+function finishNote(){return CHECKS.every(c=>state.checks[c.id])&&!hasPlaceholders(state.draft)?`<div class="final-celebration">${icon('clover')}<div><strong>自分の言葉で、確かめられたね。</strong><p>次は公式用紙で、読みやすく書ける分量か試してみよう。</p></div></div>`:'';}
+function updatePreview(){
+ const el=document.querySelector('#line-preview');if(!el)return;
+ const rows=wrapForPreview(state.draft,state.previewCols);
+ el.innerHTML=Array.from({length:13},(_,i)=>`<div class="preview-row"><span class="line-number">${i+1}</span><span>${esc(rows[i]||'')}</span></div>`).join('');
+ const estimate=document.querySelector('#line-estimate');
+ estimate.textContent=`この設定では約${rows.length}行。${rows.length>13?`13行の表示に入りきらない分が、約${rows.length-13}行あります。`:'表示上は13行以内です。'}実際に入るかは、公式用紙への試し書きで確かめてください。`;
+ estimate.classList.toggle('over-lines',rows.length>13);
+}
+function insight(){const s=STEPS[state.step];return `<aside class="insight-panel"><div class="insight-card"><span class="insight-kicker">ひとつ、ヒント</span><div class="insight-title">${icon('sprout')}言葉のたねを育てよう</div><p class="quote-tip">${s.tip}</p><div class="seed-tags"><span class="seed-tag">自分の経験</span><span class="seed-tag">自分の気持ち</span><span class="seed-tag">自分の言葉</span></div></div><div class="insight-card soft"><h2>志願理由の大切な2つ</h2><div class="essential-item"><span>1</span><p>なぜ、<strong>四ツ葉で学びたい？</strong></p></div><div class="essential-item"><span>2</span><p>入学したら、<strong>何をしたい？</strong></p></div><p class="mini-note">この2つが伝わるように、少しずつ組み立てよう。</p></div><details class="insight-card parent-tip"><summary>${icon('heart')}おうちの方へ</summary><p>${s.parent}</p></details><div class="privacy-note">${icon('save')}<p>入力はこのブラウザに保存。<br>端末を変えるときは「データ保存」からバックアップを。</p></div></aside>`;}
+function bottomNav(){return `<div class="bottom-nav"><button class="button button-secondary" data-action="step" data-step="${Math.max(0,state.step-1)}" ${state.step===0?'disabled':''}>前のステップ</button><div class="nav-caption">${state.step<4?'空欄があっても、進んで大丈夫。':state.step===4?'何度でも、戻って直せます。':'自分のペースで、仕上げよう。'}</div>${state.step<5?`<button class="button button-primary" data-action="step" data-step="${state.step+1}">${state.step===3?'下書きを組み立てる':state.step===4?'見直しに進む':'次のステップ'}</button>`:'<button class="button button-primary" data-action="data">バックアップを保存</button>'}</div>`;}
+function updateProgress(){
+ const done=STEPS.filter((_,i)=>stepDone(state,i)).length;
+ const count=document.querySelector('[data-progress-count]');if(count)count.textContent=done;
+ const track=document.querySelector('.progress-track');if(track)track.setAttribute('aria-valuenow',done);
+ const bar=document.querySelector('.progress-bar');if(bar)bar.style.width=done/6*100+'%';
+ document.querySelectorAll('.step-link').forEach(el=>{const ok=stepDone(state,Number(el.dataset.step));el.classList.toggle('is-complete',ok);const flag=el.querySelector('.step-state');flag.innerHTML=ok?icon('check'):'';flag.setAttribute('aria-label',ok?'材料あり':'');});
+}
+function goStep(n){saveNow();state.step=Math.max(0,Math.min(5,n));saveNow();render();history.replaceState(null,'',`#step-${state.step+1}`);document.querySelector('#page-title')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
+function modal(title,body,actions=''){modalFocus=document.activeElement;modalRoot.innerHTML=`<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title">${title}</h2><button class="button button-quiet icon-only" aria-label="閉じる" data-action="close-modal">${icon('close')}</button></div><div class="modal-body">${body}</div>${actions?`<div class="modal-actions">${actions}</div>`:''}</section></div>`;document.body.classList.add('modal-open');app.setAttribute('inert','');modalRoot.querySelector('button,input,textarea,a')?.focus();}
+function closeModal(){modalRoot.innerHTML='';document.body.classList.remove('modal-open');app.removeAttribute('inert');pendingImport=null;modalFocus?.focus();}
+function sourceLinks(){return `<ul class="source-list"><li><a href="${OFFICIAL.form}" target="_blank" rel="noopener noreferrer">令和9年度 志願理由書（様式2・PDF）</a></li><li><a href="${OFFICIAL.requirements}" target="_blank" rel="noopener noreferrer">令和9年度 入学者選抜実施要項（PDF）</a></li><li><a href="${OFFICIAL.policy}" target="_blank" rel="noopener noreferrer">学校紹介・スクールポリシー</a></li><li><a href="${OFFICIAL.guide}" target="_blank" rel="noopener noreferrer">スクールガイド（2026年10月26日更新）</a></li><li><a href="${OFFICIAL.admissions}" target="_blank" rel="noopener noreferrer">説明会・入試情報（更新の確認）</a></li></ul>`;}
+function showSources(){modal('公式資料と、作成のルール',`<p>伊勢崎市立四ツ葉学園中等教育学校の<strong>令和9年度（2027年度入学）</strong>の公式資料を参照しています。</p><p>志願した理由と、入学したらしたいことを明確にすることが中心です。経験の記載は任意です。</p><p>公式用紙の本文は13行で、文字数の指定はありません。このアプリの段落構成・質問・字数表示は、考えを整理するための練習用です。</p><p>本人直筆、保護者氏名は保護者記入、白黒コピー提出・原本保管など、提出時は公式の注意を確認してください。</p>${sourceLinks()}<p class="mini-note">確認日：${OFFICIAL.checked}。学校公式のサービスではありません。最新の変更は、学校の公式ページをご確認ください。</p>`);}
+function showParent(){modal('おうちの方へ',`<p class="lead">お子さんの言葉を、引き出すお手伝いを。</p><ol class="parent-list"><li><strong>まず、話を最後まで聞く。</strong><p>「そのとき、何をしたの？」「どの場面が楽しかった？」と、具体的な場面を尋ねてみてください。</p></li><li><strong>大きな実績がなくても大丈夫。</strong><p>授業や日常の中で考えたこと、工夫したことが、本人らしい材料になります。</p></li><li><strong>学校と本人をつなぐ。</strong><p>学校の特徴を書いたら、「それのどこが、あなたにとって魅力？」と聞いてみましょう。</p></li><li><strong>最後は、本人が声に出して読む。</strong><p>自分で説明できる言葉か、自分の気持ちに合っているかを確かめます。</p></li></ol><div class="banner"><strong>アプリは、下書きのための道具です。</strong><p>入力した言葉を配置します。経験や感情を自動で作り足しません。清書は公式用紙に本人が直筆します。</p></div><p class="mini-note">自動保存はこの端末・このブラウザのみです。別の端末へはバックアップファイルで移せます。</p>`);}
+function showData(){modal('データを保存・持ち運ぶ',`<p>入力したメモと下書きは、この端末のブラウザに保存しています。アプリから入力内容をサーバーへ送る処理はありません。</p><p class="mini-note">ブラウザのデータ消去やプライベートモードでは残らないことがあります。別の端末・ブラウザには自動で同期されません。</p>${!storageOk?'<div class="banner"><strong>このブラウザに保存できていません。</strong><p>今の内容を失わないように、下のボタンでバックアップしてください。</p></div>':''}<div class="data-actions"><button class="button button-primary" data-action="export">${icon('download')}メモ・下書きをバックアップ</button><label class="button button-secondary file-label">${icon('book')}バックアップを読み込む<input type="file" id="import-file" accept=".json,application/json" class="file-input"></label><button class="button button-secondary" data-action="text-download">${icon('download')}下書きをテキストで保存</button></div><p class="mini-note">バックアップには、回答・下書き・前の下書きが入ります。読み込むときは、今の内容を確認してから入れ替えます。</p><hr><h3>子どもの端末でも使う</h3><p class="mini-note">アプリ本体を保存すると、インストールせずにHTMLファイルをブラウザで開いて使えます。保存する本体に、入力したメモや下書きは含まれません。途中の続きは、別にバックアップを読み込んでください。</p><a class="button button-secondary" href="${esc(location.href.split('#')[0])}" download="yotsuba-note.html">${icon('download')}アプリ本体（HTML）を保存</a><hr><button class="button button-quiet button-danger" data-action="reset-prompt">この端末の入力をすべて消す</button>`);}
+function showTemplates(){modal('書き方の型',`<p>これは書き始めるための手がかりです。自分が話すときの、分かりやすい言葉に変えて大丈夫。</p><div class="template-block"><h3>はじめ</h3><p>私は、【四ツ葉で学びたい理由】と考え、貴校を志願しました。</p><h3>自分の経験（入れる場合）</h3><p>私は、【取り組んだこと】に取り組んできました。<br>【自分で考えて行動したこと】。<br>この経験から、【気付いたこと】。</p><h3>入学後</h3><p>入学後は、【取り組みたいこと】。<br>そのために、【実際にしたい行動】。</p><h3>むすび</h3><p>6年間の学びを通して、【目指す自分】。</p></div><p class="mini-note">全部を使う必要はありません。語尾や文のつながりを整え、【 】を自分の言葉に置き換えてください。</p>`);}
+function download(name,text,type){const blob=new Blob([text],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function exportState(){saveNow();download('yotsuba-note-backup.json',JSON.stringify({app:'yotsuba-michishirube',exportedAt:new Date().toISOString(),...state},null,2),'application/json;charset=utf-8');toast('バックアップファイルの保存を開始しました。');}
+async function copyDraft(){if(!state.draft.trim()){toast('先に下書きをつくろう。');return;}try{await navigator.clipboard.writeText(state.draft);toast('下書きの本文をコピーしました。');}catch{modal('本文を選んでコピー',`<p>このブラウザでは自動コピーが使えません。下の文章を選択してコピーしてください。</p><textarea id="manual-copy" class="draft-editor" rows="12" readonly>${esc(state.draft)}</textarea>`);const e=document.querySelector('#manual-copy');e.focus();e.select();}}
+function printMenu(){modal('紙に書いて考える・印刷する',`<p>印刷画面で「PDFに保存」を選ぶと、PDFとして保存できます。</p><div class="print-options"><button class="button button-secondary" data-action="print-questions">${icon('print')}空欄の質問シート</button><button class="button button-secondary" data-action="print-memos">${icon('print')}回答入りのメモ</button><button class="button button-secondary" data-action="print-draft">${icon('print')}文章の下書き</button><button class="button button-secondary" data-action="print-practice">${icon('print')}13行の清書練習紙</button></div><p class="mini-note">どの印刷も練習・下書き用です。提出には学校の公式A4様式を使ってください。</p>`);}
+function printDocument(type){
+ if(type==='draft'&&!state.draft.trim()){toast('先に下書きをつくろう。');return;}
+ const footer='<div class="print-footer">四ツ葉へのみちしるべ｜家庭学習用・非公式。提出には公式の様式2を使用し、本人が直筆してください。</div>';
+ if(type==='questions'||type==='memos'){
+  printRoot.innerHTML=STEPS.slice(0,4).map((s,i)=>`<section class="print-sheet"><div class="print-heading"><span>志願理由を考える質問シート｜STEP ${i+1}</span><h1>${s.title}</h1><p>${s.lead}</p></div>${i===1?'<p>経験を書くかどうかは自由です。思い付いたところから書きましょう。</p>':''}${s.fields.map(k=>`<div class="print-question"><h2>${FIELD_IDS.indexOf(k)+1}. ${FIELDS[k].label}</h2><p>${FIELDS[k].help}</p><div class="print-answer ${type==='questions'?'blank-answer':''}">${type==='memos'?esc(state.answers[k])||'（まだ書いていません）':''}</div></div>`).join('')}${footer}</section>`).join('');
+ }else if(type==='practice'){
+  printRoot.innerHTML=`<section class="print-sheet"><div class="print-heading"><span>練習用・提出できません</span><h1>志願理由書　13行の清書練習</h1><p>学校の公式様式とは寸法・配置が異なります。最終確認は公式用紙で行ってください。</p></div><div class="practice-paper">${Array.from({length:13},()=>'<div class="practice-line"></div>').join('')}</div><p>読みやすい字で、自分の言葉を確かめながら書いてみよう。</p>${footer}</section>`;
+ }else{
+  printRoot.innerHTML=`<section class="print-sheet"><div class="print-heading"><span>練習用・提出は公式様式に本人直筆</span><h1>志願理由書の下書き</h1><p>伊勢崎市立四ツ葉学園中等教育学校｜${countChars(state.draft)}字（改行を除く）</p></div><div class="print-draft">${esc(state.draft)}</div><div class="print-checks"><h2>声に出して確かめよう</h2><p>□ なぜ四ツ葉で学びたいか　□ 入学後にしたいこと　□ 自分で説明できる言葉</p></div>${footer}</section>`;
+ }
+ closeModal();modal('印刷プレビュー',`<p class="mini-note">内容を確認してから「印刷・PDF保存」を押してください。PDFにする場合は、印刷画面で「PDFに保存」を選びます。</p><div class="print-preview-pane">${printRoot.innerHTML}</div>`,`<button class="button button-secondary" data-action="close-modal">戻る</button><button class="button button-primary" data-action="launch-print">${icon('print')}印刷・PDF保存</button>`);
+}
+function createDraft(){const result=buildDraft(state);if(state.draft.trim()){modal('今の下書きを残して、組み立て直す',`<p>編集した下書きは「前の下書き」に残します（新しいものから5件）。新しい案には、今のメモを並べます。</p><h3>組み立て直した案</h3><div class="read-draft candidate-draft">${esc(result.text)}</div>`,`<button class="button button-secondary" data-action="close-modal">今のままにする</button><button class="button button-primary" data-action="confirm-assemble">この案で組み立て直す</button>`);}else applyDraft();}
+function applyDraft(){rememberDraft(state,state.draft);state.draft=buildDraft(state).text;state.draftSource=answerFingerprint(state);for(const c of CHECKS)state.checks[c.id]=false;closeModal();saveNow();render();document.querySelector('#draft')?.focus();toast('メモを並べました。文のつながりを、自分の言葉で整えよう。');}
+function historyDialog(){modal('前の下書き',state.history.length?state.history.map((h,i)=>`<section class="saved-draft"><div class="section-heading"><strong>${dateLabel(h.date)}</strong><button class="button button-secondary" data-action="restore-draft" data-index="${i}">この下書きに戻す</button></div><p>${esc(h.text)}</p></section>`).join(''):'<p>保存された前の下書きはありません。</p>');}
+
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('[data-action]');if(!el)return;
+ e.preventDefault();const action=el.dataset.action;
+ if(action==='step'){goStep(Number(el.dataset.step));return;}
+ if(action==='close-modal'){closeModal();return;}
+ if(action==='sources'){showSources();return;}
+ if(action==='parent'){showParent();return;}
+ if(action==='data'){showData();return;}
+ if(action==='templates'){showTemplates();return;}
+ if(action==='school-hint'){const id=el.dataset.hint;state.schoolHints=state.schoolHints.includes(id)?state.schoolHints.filter(k=>k!==id):[...state.schoolHints,id];el.classList.toggle('is-selected',state.schoolHints.includes(id));el.setAttribute('aria-pressed',state.schoolHints.includes(id));el.querySelector('.school-card-choice').textContent=state.schoolHints.includes(id)?'考えるヒントに選択中':'気になる';document.querySelector('#school-hint-detail').innerHTML=selectedHints();saveSoon();return;}
+ if(action==='stem'){const k=el.dataset.fieldId;if(state.answers[k].trim()){modal('書き出しの型',`<p>今のメモを残して、型を下に追加できます。【 】の中を自分の言葉に置き換えてね。</p><div class="read-draft">${FIELDS[k].stem}</div>`,`<button class="button button-secondary" data-action="close-modal">今のままにする</button><button class="button button-primary" data-action="append-stem" data-field-id="${k}">メモの下に追加する</button>`);}else{state.answers[k]=FIELDS[k].stem;const input=document.querySelector(`#field-${k}`);input.value=state.answers[k];input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();}return;}
+ if(action==='append-stem'){const k=el.dataset.fieldId;state.answers[k]+='\n'+FIELDS[k].stem;closeModal();const input=document.querySelector(`#field-${k}`);input.value=state.answers[k];input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();return;}
+ if(action==='assemble'){createDraft();return;}
+ if(action==='confirm-assemble'){applyDraft();return;}
+ if(action==='history'){historyDialog();return;}
+ if(action==='restore-draft'){const text=state.history[Number(el.dataset.index)]?.text;if(text===undefined)return;rememberDraft(state,state.draft);state.draft=text;state.draftSource='';for(const c of CHECKS)state.checks[c.id]=false;closeModal();saveNow();render();toast('前の下書きを戻しました。');return;}
+ if(action==='copy'){await copyDraft();return;}
+ if(action==='export'){exportState();return;}
+ if(action==='text-download'){if(!state.draft.trim()){toast('先に下書きをつくろう。');return;}download('yotsuba-shigan-draft.txt',state.draft,'text/plain;charset=utf-8');toast('下書きのテキスト保存を開始しました。');return;}
+ if(action==='print-menu'){printMenu();return;}
+ if(action==='launch-print'){window.print();return;}
+ if(action.startsWith('print-')){printDocument(action.replace('print-',''));return;}
+ if(action==='confirm-import'){if(!pendingImport)return;const imported=pendingImport;closeModal();state=imported;history.replaceState(null,'',`#step-${state.step+1}`);saveNow();render();toast('バックアップを読み込みました。');return;}
+ if(action==='reset-prompt'){modal('この端末の入力を消しますか？','<p>回答・下書き・前の下書き・チェックを、このブラウザから消します。必要な内容は先にバックアップしてください。</p><button class="button button-secondary" data-action="export">先にバックアップを保存する</button>','<button class="button button-secondary" data-action="close-modal">消さずに戻る</button><button class="button button-danger" data-action="reset-confirm">すべて消して最初から</button>');return;}
+ if(action==='reset-confirm'){clearTimeout(saveTimer);closeModal();state=initialState();history.replaceState(null,'','#step-1');try{localStorage.removeItem(STORAGE_KEY);}catch{}saveNow();render();window.scrollTo({top:0});toast('入力を消して、最初に戻りました。');}
+});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.dataset.field){const k=el.dataset.field;state.answers[k]=el.value;document.querySelector(`[data-count="${k}"]`).textContent=countChars(el.value)+'字';saveSoon();updateProgress();}
+ if(el.hasAttribute('data-draft')){state.draft=el.value;for(const c of CHECKS)state.checks[c.id]=false;document.querySelector('[data-draft-count]').textContent=countChars(state.draft)+'字';document.querySelector('[data-placeholder-warning]').textContent=hasPlaceholders(state.draft)?'【 】の中を、自分の言葉に直そう':'';saveSoon();updateProgress();}
+ if(el.hasAttribute('data-cols')){const n=Number(el.value);if(Number.isInteger(n)&&n>=18&&n<=48){state.previewCols=n;saveSoon();updatePreview();}}
+});
+document.addEventListener('focusin',e=>{if(e.target.hasAttribute('data-draft')){rememberDraft(state,state.draft);saveSoon();}});
+document.addEventListener('change',async e=>{
+ const el=e.target;
+ if(el.id==='include-experience'){state.includeExperience=el.checked;saveNow();updateProgress();}
+ if(el.dataset.check){state.checks[el.dataset.check]=el.checked;saveSoon();document.querySelector('[data-check-count]').textContent=`${CHECKS.filter(c=>state.checks[c.id]).length} / ${CHECKS.length} 確認`;document.querySelector('#finish-note').innerHTML=finishNote();updateProgress();}
+ if(el.id==='import-file'&&el.files?.[0]){
+  const file=el.files[0];if(file.size>10000000){toast('ファイルが大きすぎます。このアプリのバックアップを選んでください。');el.value='';return;}
+  try{const raw=JSON.parse(await file.text());if(raw.app!=='yotsuba-michishirube')throw new Error('このアプリで保存したバックアップを選んでください。');const incoming=normalizeState(raw);pendingImport=incoming;modal('バックアップを読み込みますか？',`<p>読み込む内容：<strong>${FIELD_IDS.filter(k=>incoming.answers[k].trim()).length}個のメモ</strong>、下書き<strong>${countChars(incoming.draft)}字</strong>。</p><p>今の内容と入れ替わります。残したい場合は、先に今の内容をバックアップしてください。</p><button class="button button-secondary" data-action="export">今の内容をバックアップする</button>`,`<button class="button button-secondary" data-action="close-modal">やめる</button><button class="button button-primary" data-action="confirm-import">読み込んで入れ替える</button>`);}
+  catch(err){toast(err instanceof SyntaxError?'ファイルを読めませんでした。正しいバックアップJSONを選んでください。':err.message);el.value='';}
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(!modalRoot.innerHTML)return;
+ if(e.key==='Escape'){closeModal();return;}
+ if(e.key==='Tab'){const items=[...modalRoot.querySelectorAll('button:not([disabled]),a[href],input,textarea,[tabindex="0"]')];if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+});
+window.addEventListener('pagehide',()=>{if(saveTimer)saveNow();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveTimer)saveNow();});
+const stepHash=location.hash.match(/^#step-([1-6])$/);if(stepHash)state.step=Number(stepHash[1])-1;
+render();
+if(initialReadError)modal('保存した内容を確認してください','<p>このブラウザの保存内容を読み込めませんでした。バックアップファイルがあれば「データ保存」から読み込めます。</p><p>現在は新しいノートを表示しています。入力を始めると、このブラウザの保存内容は新しい内容に変わります。</p>');
+
+})();</script>
+</body>
+</html>

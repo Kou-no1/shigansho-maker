@@ -1,0 +1,7 @@
+node_modules/
+.openai/
+.env
+.env.*
+*.tar.gz
+yotsuba-note-backup*.json
+.DS_Store
